@@ -224,6 +224,7 @@ function answer(oi, btns) {
   const q = run.qs[run.i];
   btns.forEach(b => { b.disabled = true; if (+b.dataset.oi === q.a) b.classList.add("ok"); else if (+b.dataset.oi === oi) b.classList.add("no"); });
   if (oi === q.a) run.right++; else run.wrong.push(q);
+  try { window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(oi === q.a ? "success" : "error"); } catch (e) {}
   const last = run.i === run.qs.length - 1;
   $("#after").replaceChildren(
     h("div", { class: "explain" }, h("strong", {}, oi === q.a ? "To‘g‘ri! " : "Noto‘g‘ri. "), q.e, h("span", { class: "src" }, "Darslik: " + q.s)),
@@ -339,6 +340,8 @@ renderMatchSets(0); startMatch(0);
 renderOrderSets(0); startOrder(0);
 </script>
 
+<script>function tgInit(){try{const w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;w.ready();w.expand();document.documentElement.setAttribute("data-theme",w.colorScheme==="dark"?"dark":"light");const bg=getComputedStyle(document.body).backgroundColor;w.setHeaderColor&&w.setHeaderColor(bg);w.setBackgroundColor&&w.setBackgroundColor(bg);}catch(e){}}</script>
+<script src="https://telegram.org/js/telegram-web-app.js" async onload="tgInit()"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
 </body>
 </html>
